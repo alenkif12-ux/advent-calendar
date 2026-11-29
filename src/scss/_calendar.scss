@@ -1,0 +1,94 @@
+@use 'variables' as *;
+
+.calendar {
+  min-height: 100svh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+}
+
+.calendar__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+
+  width: 100%;
+  max-width: 360px;
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(5, 1fr);
+  }
+  @media (min-width: 1024px) {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+
+.calendar__window {
+  aspect-ratio: 1;
+  width: 100%;
+  font: inherit;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  padding: 0;
+
+  color: $color-primary;
+  background-color: $color-paper;
+
+  border: 2px dashed $color-primary;
+  border-radius: 3px;
+
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  box-shadow: 2px 3px 5px rgb(0 0 0 / 12%);
+  @media (hover: hover) {
+    box-shadow: 3px 6px 8px rgb(0 0 0 / 15%);
+  }
+  &.is-open {
+    background-color: $color-primary;
+    color: $color-paper;
+  }
+}
+
+.calendar__door {
+  display: flex;
+  width: 100%;
+  height: 100%;
+
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  backface-visibility: hidden;
+  transition: transform 0.7s ease;
+
+  background-color: $color-paper;
+  transform-origin: top left;
+}
+
+.calendar__window.is-open .calendar__door {
+   transform: perspective(800px) rotateY(-110deg);
+}
+
+.calendar__paper {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  background-color: $color-paper;
+  z-index: 999;
+
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform 1s ease;
+  visibility: hidden;
+  
+}
+
+.calendar__paper.window-open {
+    visibility: visible;
+    transform: translate(-50%, -50%) scale(100);
+  }

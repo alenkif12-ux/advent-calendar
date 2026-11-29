@@ -1,0 +1,15 @@
+@keyframes tearDoor {
+  0% {
+    transform: rotate(0);
+    opacity: 1;
+  }
+
+  40% {
+    transform: rotate(-12deg) scale(1.05);
+  }
+
+  100% {
+    transform: rotate(25deg) translate(40px, -20px);
+    opacity: 0;
+  }
+}
