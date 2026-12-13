@@ -15,17 +15,33 @@ const createCalendar = () => {
     door.classList.add('calendar__door');
     door.textContent = i + 1;
     button.append(door);
-
-    const paper = document.createElement('div');
-    paper.classList.add('calendar__paper');
-    button.append(paper);
   }
 };
 
 createCalendar();
 
+const createPaper = () => {
+  const paper = document.createElement('div');
+  paper.classList.add('calendar__paper');
+
+  document.body.append(paper);
+  
+
+  return paper;
+};
+
+const paper = createPaper();
+
 const fillPaper = (data, paper) => {
   paper.innerHTML = '';
+
+  const closeButton = document.createElement('button');
+  closeButton.classList.add('calendar__close');
+  closeButton.textContent = '×';
+
+  closeButton.addEventListener('click', () => {
+    paper.classList.remove('window-open');
+  });
 
   const title = document.createElement('h2');
   title.textContent = data.title;
@@ -40,21 +56,23 @@ const fillPaper = (data, paper) => {
   const caption = document.createElement('p');
   caption.textContent = data.caption;
 
-  paper.append(title, text, image, caption);
+  paper.append(closeButton, title, text, image, caption);
 };
 
 
 
 calendar.addEventListener('click', (event) => {
+
   const button = event.target.closest('.calendar__window');
   if (!button) return;
 
+  const data = calendarData.find(item => item.day === button.id);
+
+  if (!data) return;
+
   button.classList.add('is-open');
 
-  const paper = button.querySelector('.calendar__paper');
   paper.classList.add('window-open');
-
-  const data = calendarData.find(item => item.day === button.id);
   fillPaper(data, paper);
 });
 
